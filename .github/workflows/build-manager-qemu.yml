@@ -30,15 +30,6 @@ jobs:
           ./guest/build.sh dist-guest
           CREATE_DATA_IMG=1 ./guest/build.sh dist-guest
 
-      - name: Fetch upstream kernel
-        run: |
-          # The kernel (vmlinuz-lite-qemu) is produced by the upstream wrapper
-          # build-lite workflow; fetch it via nightly.link so the guest image
-          # package is complete.
-          curl -sL -o qemu-assets.zip \
-            "https://nightly.link/WorldObservationLog/wrapper/workflows/build-lite/lite/qemu-assets.zip"
-          unzip -o -q qemu-assets.zip vmlinuz-lite-qemu -d dist-guest/
-
       - name: Upload guest assets
         uses: actions/upload-artifact@v4
         with:
